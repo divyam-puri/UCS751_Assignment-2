@@ -1,0 +1,106 @@
+============================================================
+Question 1
+============================================================
+ Day  Recv  Begin  Dem  End  Short   Order (Q, L)
+   1     -     12    4    8      0   -
+   2     -      8    2    6      0   -
+   3     -      6    3    3      0   -
+   4     -      3    2    1      0   Q=11, L=1 (arrives day 6)
+   5     -      1    3    0      2   -
+   6    11     11    4    7      0   -
+   7     -      7    1    6      0   -
+   8     -      6    2    4      0   Q=8, L=2 (arrives day 11)
+   9     -      4    5    0      1   -
+  10     -      0    3    0      3   -
+  11     8      8    2    6      0   -
+  12     -      6    1    5      0   Q=7, L=0 (arrives day 13)
+
+Total ending inventory : 46 unit-days
+Average ending inventory: 3.8333 units/day
+Total demand / lost    : 32 / 6
+Service level          : 0.8125
+Ordering cost          : 3 x 120 = 360
+Holding cost           : 46 x 3 = 138
+Shortage cost          : 6 x 25 = 150
+Total 12-day cost      : 648
+
+============================================================
+Question 2
+============================================================
+a) Chi-square uniformity test
+   [0.00, 0.25) : O = 3, E = 5, (O-E)^2/E = 0.80
+   [0.25, 0.50) : O = 5, E = 5, (O-E)^2/E = 0.00
+   [0.50, 0.75) : O = 7, E = 5, (O-E)^2/E = 0.80
+   [0.75, 1.00) : O = 5, E = 5, (O-E)^2/E = 0.00
+   chi-square statistic = 1.600, critical = 7.815
+   Fail to reject H0
+
+b) Runs up and down test
+   signs: + + + - + - - + + + - - + + - - + + -
+   runs a = 10, E[a] = 13.0000, Var[a] = 3.2333
+   Z0 = -1.6684, critical = 1.96
+   Fail to reject H0
+
+============================================================
+Question 3
+============================================================
+a) Box-Muller with U(1) = 0.25, U(2) = 0.60
+   radius = 1.6651, angle = 3.7699 rad
+   Z1 = -1.3471, Z2 = -0.9787
+   X1 = 39.223, X2 = 42.170  (N(50, 64))
+
+b) Poisson, alpha = 1.5, threshold = 0.2231
+   step 1: U = 0.45, product = 0.45000 -> continue
+   step 2: U = 0.72, product = 0.32400 -> continue
+   step 3: U = 0.90, product = 0.29160 -> continue
+   step 4: U = 0.55, product = 0.16038 -> stop
+   N = 3
+
+c) Weibull X = alpha * (-ln(1 - U))^(1/beta)
+   check, alpha = 8, beta = 2: sample mean = 7.0775, theory = 7.0898
+   Erlang k = 3, rate = 0.5: sample mean = 6.0289, theory = 6.0000
+
+============================================================
+Question 4
+============================================================
+a) DFA M = (Q, Sigma, delta, q0, F)
+   Q     = ['q0', 'q5', 'q10', 'q15', 'q20', 'q25']
+   Sigma = ['c5', 'c10']
+   q0    = q0  F = ['q20', 'q25']
+   state  c5     c10    output
+   q0     q5     q10    Insert Rs 20
+   q5     q10    q15    Insert Rs 15
+   q10    q15    q20    Insert Rs 10
+   q15    q20    q25    Insert Rs 5
+   q20    q5     q10    Dispense pass
+   q25    q5     q10    Dispense pass, return Rs 5
+
+   ['c10', 'c10'] -> q0 -> q10 -> q20 : Dispense pass
+   ['c5', 'c5', 'c10'] -> q0 -> q5 -> q10 -> q20 : Dispense pass
+   ['c10', 'c5', 'c10'] -> q0 -> q10 -> q15 -> q25 : Dispense pass, return Rs 5
+   ['c5', 'c10', 'c10'] -> q0 -> q5 -> q15 -> q25 : Dispense pass, return Rs 5
+
+c) Nagel-Schreckenberg, 12 cells, v_max = 4, only vehicle 2 dawdles
+   start      : cells [1, 5, 9] speeds [3, 2, 4]
+   accelerate : [4, 3, 4]
+   gaps d     : [4, 4, 4]
+   brake      : [3, 3, 3]
+   randomise  : [3, 2, 3]
+   move       : cells [4, 7, 0] speeds [3, 2, 3]
+
+============================================================
+Question 5
+============================================================
+a) Batch means confidence interval
+   k = 8, mean = 3.1000
+   sum of squared deviations = 0.6400
+   s^2 = 0.091429, s = 0.30237
+   half-width = 2.365 * s / sqrt(8) = 0.2528
+   95% CI = (2.847, 3.353)
+
+b) Numerical check of Var[(X1 + X2)/2] = (sigma^2 / 2)(1 + rho) with X = e^U
+   sigma^2 = 0.24229, rho = -0.9677
+   formula          : 0.003910
+   direct variance  : 0.003913
+   independent pair : 0.121145
+
